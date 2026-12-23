@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>SkyBall · Çini Ada</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0f5f73">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#9fc4d8;font:600 16px ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}#alan{position:fixed;inset:0 50% 0 0}
+#skor{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:14px;background:#fdf6e6;box-shadow:0 3px 0 #c9b184,0 8px 18px #0b3a4a40;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+#skor b{min-width:44px;padding:7px 0 8px;text-align:center;border-radius:10px;color:#fff}#skor i{font-style:normal;color:#1c3f8f}.t{background:#e2510f}.m{background:#0f86a8}
+#cubuk{position:fixed;width:116px;height:116px;margin:-58px;left:calc(112px + env(safe-area-inset-left));top:calc(100% - 104px - env(safe-area-inset-bottom)*.5);border-radius:50%;background:#fdf6e62e;border:3px solid #fdf6e6a6;pointer-events:none;opacity:.7;transition:opacity .15s}#cubuk.ac{opacity:1}
+#topuz{position:absolute;inset:27px;border-radius:50%;background:#fdf6e6;box-shadow:0 3px 0 #c9b184,0 6px 12px #0b3a4a40}
+.dg{position:fixed;border:0;border-radius:50%;color:#fff;display:grid;place-items:center;padding:0;transition:transform .08s;touch-action:none}.dg svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.dg.bas{transform:translateY(3px) scale(.96)}
+#sut{width:88px;height:88px;right:max(26px,env(safe-area-inset-right));bottom:max(30px,calc(env(safe-area-inset-bottom) + 10px));background:#e2510f;box-shadow:0 5px 0 #a33404,0 10px 20px #0b3a4a50}#zip{width:66px;height:66px;right:calc(max(26px,env(safe-area-inset-right)) + 100px);bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px));background:#0f86a8;box-shadow:0 4px 0 #075a73,0 9px 18px #0b3a4a50}
+#turbo{width:66px;height:66px;right:calc(max(26px,env(safe-area-inset-right)) + 78px);bottom:max(104px,calc(env(safe-area-inset-bottom) + 86px));background:#1c3f8f;box-shadow:0 4px 0 #112a63,0 9px 18px #0b3a4a50;overflow:hidden}#dolum{position:absolute;inset:0;background:#e0a02c;transform-origin:bottom}#turbo svg{position:relative}
+#kip{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#0b3a4a8c;color:#fff;font:inherit;font-size:14px}
+#gol{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;visibility:hidden;background:none!important}#gol span{font-size:min(26vh,120px);font-weight:900;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:0;text-shadow:0 6px 0 #a33404,0 14px 30px #0b3a4a80}#gol.m span{text-shadow:0 6px 0 #075a73,0 14px 30px #0b3a4a80}#gol.ac{visibility:visible}#gol.ac span{animation:g 1.7s cubic-bezier(.2,.9,.2,1) both}
+@keyframes g{0%{transform:scale(.4);opacity:0}14%{transform:scale(1.06);opacity:1}22%,80%{transform:none;opacity:1}100%{transform:scale(1.05);opacity:0}}@media(prefers-reduced-motion:reduce){#gol.ac span{animation:none}}
+#yukle{position:fixed;inset:0;display:grid;place-content:center;gap:14px;background:#0f5f73;color:#fdf6e6;text-align:center;transition:opacity .35s}#yukle.bitti{opacity:0;pointer-events:none}#yukle b{font-size:34px;font-weight:900}#cizgi{width:220px;height:10px;border-radius:5px;background:#0a4656;overflow:hidden}#dolu{height:100%;width:0;background:#e0a02c;transition:width .2s}
+#olcum{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));padding:7px 10px;border-radius:10px;background:#08222ccc;color:#fff;font:600 13px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;pointer-events:none}
+#cevir{position:fixed;inset:0;display:none;place-content:center;padding:24px;background:#0f5f73;color:#fdf6e6;text-align:center;font-size:24px;font-weight:800}@media(orientation:portrait) and (max-width:700px){#cevir{display:grid}}
+#hata{max-width:80vw;font-size:14px;font-weight:600;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+</style></head><body>
+<canvas id="c"></canvas><div id="alan"></div><div id="cubuk"><div id="topuz"></div></div>
+<div id="skor"><b class="t">0</b><i>–</i><b class="m">0</b></div><button id="kip">Tam kip</button>
+<button class="dg" id="turbo" aria-label="Turbo"><div id="dolum"></div><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 9-12h-7z"/></svg></button>
+<button class="dg" id="zip" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button>
+<button class="dg" id="sut" aria-label="Şut"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.500 4.500h-5L8 11zM12 3v5M20.500 10 16 11M17.500 19l-3-3.500M6.500 19l3-3.500M3.500 10 8 11"/></svg></button>
+<div id="gol"><span>GOL!</span></div>
+<div id="yukle"><b>SkyBall</b><div id="cizgi"><div id="dolu"></div></div><div id="hata"></div></div>
+<div id="olcum"></div><div id="cevir">Telefonu yan çevir</div>
+<script>{const h=m=>{const y=document.getElementById('yukle');if(!y.classList.contains('bitti'))document.getElementById('hata').textContent='Açılamadı: '+m};addEventListener('error',e=>h(e.message||(e.target&&e.target.src)||'dosya'),true);addEventListener('unhandledrejection',e=>h(e.reason&&e.reason.message||e.reason))}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><script type="module" src="./oyun.js"></script>
+</body></html>
