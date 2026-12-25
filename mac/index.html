@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cloud Outlaws · deneme</title>
+<style>
+html,body{margin:0;height:100%;background:#120b2e;color:#fff;font:600 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 0%,#3b2a8a 0%,#1a1046 55%,#120b2e 100%);padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));box-sizing:border-box}
+.k{width:min(520px,100%);text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(159,232,255,.35);border-radius:22px;padding:22px 20px;box-sizing:border-box}
+h1{margin:0 0 6px;font:900 clamp(28px,7vw,40px)/1.05 system-ui,sans-serif;letter-spacing:.5px;color:#ffd36b;text-shadow:0 3px 0 #7a3b00}
+#d{margin:12px 0 4px;font-size:18px;min-height:2.6em}
+.n{font-weight:500;font-size:14px;color:#cfc8f0;margin-top:10px}
+button{margin-top:12px;padding:12px 26px;border-radius:14px;border:0;background:#ffd36b;color:#1a1238;font:800 17px system-ui,sans-serif;display:none}
+.yuk{display:inline-block;width:18px;height:18px;border:3px solid #9fe8ff;border-top-color:transparent;border-radius:50%;animation:d 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes d{to{transform:rotate(360deg)}}
+@media (orientation:landscape) and (max-height:500px){.k{padding:14px 18px}h1{font-size:30px}#d{margin:8px 0 2px;min-height:auto}.n{margin-top:6px}}
+</style></head>
+<body><div class="k">
+<h1>CLOUD OUTLAWS</h1>
+<div id="d"><span class="yuk"></span>Deneme sunucusuna bakılıyor…</div>
+<button id="b">Yeniden dene</button>
+<div class="n">Bu bir deneme. Oyun açılınca <b>Çevrimiçi</b> ve sonra <b>Hızlı maç</b>'a bas. Rakip gelmezse 25 saniye içinde yanında ⚙ işareti olan bir bilgisayar oyuncusu katılır.</div>
+</div>
+<script>
+(function(){
+  var d=document.getElementById('d'),b=document.getElementById('b');
+  // yalnız Cloudflare'in geçici tünel adresine yönlendirir (bilgisayarda denerken yerel adres de olur)
+  var izin=function(a){return /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(a)||(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/127\.0\.0\.1:\d+$/.test(a))};
+  var bekle=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  var getir=function(u,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},ms);
+    return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})};
+  var kapali=function(bitti){d.textContent=bitti?'Deneme bitti. Katıldığın için teşekkürler!':'Deneme şu an kapalı, biraz sonra yeniden dene.';b.style.display=bitti?'none':'inline-block'};
+  async function bak(){
+    b.style.display='none';d.innerHTML='<span class="yuk"></span>Deneme sunucusuna bakılıyor…';
+    var a;try{a=await getir('adres.json',6000)}catch(e){kapali(false);return}
+    var bitti=a&&a.bitis&&Date.now()>Date.parse(a.bitis);
+    if(!a||a.kapali||!a.adres||!izin(a.adres)||bitti){kapali(bitti);return}
+    for(var i=0;i<4;i++){try{var s=await getir(a.adres+'/saglik',5000);if(s&&s.ok===1){d.innerHTML='<span class="yuk"></span>Oyun açılıyor…';location.replace(a.adres+'/');return}}catch(e){}await bekle(1500)}
+    kapali(false);
+  }
+  b.onclick=bak;bak();
+})();
+</script>
+</body></html>
